@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .bus-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        nav {
+            background: #f8fafc;
+            padding: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #4f46e5;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid #4f46e5;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: #4f46e5;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
+        }
+        
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .card h3 {
+            color: #4f46e5;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .api-endpoint {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4f46e5;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .get { background: #10b981; color: white; }
+        .post { background: #3b82f6; color: white; }
+        .put { background: #f59e0b; color: white; }
+        .delete { background: #ef4444; color: white; }
+        
+        .status {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .success { background: #dcfce7; color: #166534; }
+        .error { background: #fee2e2; color: #991b1b; }
+        
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+        
+        .api-tester {
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .api-tester h3 {
+            color: #60a5fa;
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        select, input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        
+        button:hover {
+            background: #2563eb;
+        }
+        
+        .response-area {
+            margin-top: 20px;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            border: 1px solid #334155;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-link {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="bus-icon">🚌</div>
+            <h1>Transport Management System</h1>
+            <p class="subtitle">RESTful API for managing buses, passengers, and transport services</p>
+        </header>
+        
+        <nav>
+            <div class="nav-links">
+                <a href="#buses" class="nav-link">🚌 Buses API</a>
+                <a href="#passengers" class="nav-link">👥 Passengers API</a>
+                <a href="#services" class="nav-link">🕒 Services API</a>
+                <a href="#tester" class="nav-link">🔧 API Tester</a>
+            </div>
+        </nav>
+        
+        <div class="content">
+            <section id="buses" class="card">
+                <h3>🚌 Buses API Endpoints</h3>
+                
+                <div class="api-endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/v1/buses</code>
+                    <span class="status success">200 OK</span>
+                    <p>Get all buses</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/v1/buses/{id}</code>
+                    <span class="status success">200 OK</span>
+                    <p>Get bus by ID</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method post">POST</span>
+                    <code>/api/v1/buses</code>
+                    <span class="status success">201 Created</span>
+                    <p>Create new bus</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method put">PUT</span>
+                    <code>/api/v1/buses/{id}</code>
+                    <span class="status success">200 OK</span>
+                    <p>Update bus</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method delete">DELETE</span>
+                    <code>/api/v1/buses/{id}</code>
+                    <span class="status success">200 OK</span>
+                    <p>Delete bus</p>
+                </div>
+            </section>
+            
+            <section id="passengers" class="card">
+                <h3>👥 Passengers API Endpoints</h3>
+                
+                <div class="api-endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/v1/passengers</code>
+                    <span class="status success">200 OK</span>
+                    <p>Get all passengers (with sorting)</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method post">POST</span>
+                    <code>/api/v1/passengers</code>
+                    <span class="status success">201 Created</span>
+                    <p>Create new passenger</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/v1/passengers/search/name?name={name}</code>
+                    <span class="status success">200 OK</span>
+                    <p>Search passengers by name</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/v1/passengers/filter/age?minAge=X&maxAge=Y</code>
+                    <span class="status success">200 OK</span>
+                    <p>Filter passengers by age range</p>
+                </div>
+            </section>
+            
+            <section id="services" class="card">
+                <h3>🕒 Transport Services API</h3>
+                
+                <div class="api-endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/v1/transport-services/active</code>
+                    <span class="status success">200 OK</span>
+                    <p>Get active transport services</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/v1/transport-services/search/route?source=X&destination=Y</code>
+                    <span class="status success">200 OK</span>
+                    <p>Search services by route</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method post">POST</span>
+                    <code>/api/v1/transport-services/{serviceId}/book/{passengerId}</code>
+                    <span class="status success">200 OK</span>
+                    <p>Book a ticket</p>
+                </div>
+                
+                <div class="api-endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/v1/transport-services/upcoming?fromDate={date}</code>
+                    <span class="status success">200 OK</span>
+                    <p>Get upcoming services</p>
+                </div>
+            </section>
+        </div>
+        
+        <section id="tester" class="api-tester">
+            <h3>🔧 API Tester</h3>
+            <p>Test the REST API endpoints directly from this interface</p>
+            
+            <div class="test-controls">
+                <select id="apiEndpoint">
+                    <option value="/api/v1/buses">GET /api/v1/buses</option>
+                    <option value="/api/v1/buses/active">GET /api/v1/buses/active</option>
+                    <option value="/api/v1/passengers">GET /api/v1/passengers</option>
+                    <option value="/api/v1/transport-services">GET /api/v1/transport-services</option>
+                </select>
+                
+                <select id="httpMethod">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="DELETE">DELETE</option>
+                </select>
+                
+                <input type="text" id="requestBody" placeholder="Request body (JSON)">
+                
+                <button onclick="testApi()">Test API</button>
+            </div>
+            
+            <div class="response-area" id="apiResponse">
+                API response will appear here...
+            </div>
+        </section>
+        
+        <footer>
+            <h3>Transport Management System</h3>
+            <p>Built with Java 17, Spring Boot, and MongoDB</p>
+            <p>REST API Documentation &copy; 2024</p>
+        </footer>
+    </div>
+
+    <script>
+        async function testApi() {
+            const endpoint = document.getElementById('apiEndpoint').value;
+            const method = document.getElementById('httpMethod').value;
+            const requestBody = document.getElementById('requestBody').value;
+            const responseArea = document.getElementById('apiResponse');
+            
+            responseArea.textContent = 'Testing...';
+            responseArea.style.color = '#fbbf24';
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (requestBody && method !== 'GET') {
+                    options.body = requestBody;
+                }
+                
+                const response = await fetch(endpoint, options);
+                const data = await response.json();
+                
+                responseArea.textContent = JSON.stringify(data, null, 2);
+                responseArea.style.color = '#86efac';
+                
+            } catch (error) {
+                responseArea.textContent = 'Error: ' + error.message;
+                responseArea.style.color = '#fca5a5';
+            }
+        }
+        
+        // Auto-test on load
+        window.onload = async function() {
+            try {
+                const response = await fetch('/api/v1/buses');
+                if (response.ok) {
+                    document.getElementById('apiResponse').textContent = 
+                        '✅ API is working! Try testing different endpoints.';
+                    document.getElementById('apiResponse').style.color = '#86efac';
+                }
+            } catch (error) {
+                document.getElementById('apiResponse').textContent = 
+                    '⚠️ API might not be running. Start the Spring Boot application first.';
+                document.getElementById('apiResponse').style.color = '#fbbf24';
+            }
+        };
+    </script>
+</body>
+</html>
